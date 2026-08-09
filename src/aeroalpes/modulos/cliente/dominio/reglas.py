@@ -136,3 +136,17 @@ class MetodoPagoNoDuplicado(ReglaNegocio):
             metodo.token_seguridad.valor == self.metodo_pago.token_seguridad.valor
             for metodo in self.metodos_pago
         )
+
+
+class EmailUnico(ReglaNegocio):
+
+    def __init__(
+        self,
+        cliente_existente,
+        mensaje="Ya existe un usuario registrado con ese correo electrónico",
+    ):
+        super().__init__(mensaje)
+        self.cliente_existente = cliente_existente
+
+    def es_valido(self) -> bool:
+        return self.cliente_existente is None
