@@ -3,7 +3,7 @@
 En este archivo usted encontrará los objetos valor del dominio de cliente
 
 """
-
+from enum import Enum
 from aeroalpes.seedwork.dominio.objetos_valor import ObjetoValor, Ciudad
 from dataclasses import dataclass
 
@@ -28,7 +28,21 @@ class Rut(ObjetoValor):
     numero: int
     ciudad: Ciudad
 
+@dataclass(frozen=True)
+class TokenSeguridad(ObjetoValor):
+    """Token único que permite recuperar los datos de pago sin persistir información sensible."""
+
+    valor: str
+
+class TipoMetodoPago(Enum):
+    TARJETA_CREDITO = "Tarjeta de crédito"
+    TARJETA_DEBITO = "Tarjeta de débito"
+    TRANSFERENCIA_BANCARIA = "Transferencia bancaria"
+
+@dataclass(frozen=True)
 class MetodosPago(ObjetoValor):
-    # TODO
-    ...
+    tipo: TipoMetodoPago
+    nombre: str
+    token_seguridad: TokenSeguridad
+    datos_ofuscados: str
 

@@ -8,12 +8,13 @@ from datetime import datetime
 from aeroalpes.seedwork.dominio.entidades import Entidad
 from dataclasses import dataclass, field
 
-from .objetos_valor import Nombre, Email, Cedula, Rut
+from .objetos_valor import Nombre, Email, Cedula, Rut, MetodosPago
 
 @dataclass
 class Usuario(Entidad):
     nombre: Nombre = field(default_factory=Nombre)
     email: Email = field(default_factory=Email)
+    metodos_pago: list[MetodosPago] = field(default_factory=list)
 
 @dataclass
 class ClienteNatural(Usuario):
