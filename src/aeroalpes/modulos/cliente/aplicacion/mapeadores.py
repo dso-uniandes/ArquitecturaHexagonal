@@ -45,6 +45,14 @@ class MapeadorClienteNaturalDTOJson(AppMap):
             metodos_pago=metodos_pago,
         )
 
+    def metodo_pago_externo_a_dto(self, externo: dict) -> MetodoPagoDTO:
+        return MetodoPagoDTO(
+            tipo=externo.get("tipo", ""),
+            nombre=externo.get("nombre", ""),
+            token_seguridad=externo.get("token_seguridad", ""),
+            datos_ofuscados=externo.get("datos_ofuscados", ""),
+        )
+
     def dto_a_externo(self, dto: ClienteNaturalDTO) -> dict:
         return {
             "id": dto.id,
