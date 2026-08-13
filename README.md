@@ -100,3 +100,6 @@ coverage report
 A continuación un diagrama mostrando como es el flujo de un request de reservar o crear reserva  a través de las diferentes capas:
 
 ![image](https://github.com/user-attachments/assets/70b93bd8-b799-4f96-8a0f-708341d91187)
+
+## Aspectos a considerar
+<img width="1536" height="1024" alt="Diagrama_hexagonal" src="https://github.com/user-attachments/assets/a0e1e651-354d-441a-838f-19e5f8b6238a" />
